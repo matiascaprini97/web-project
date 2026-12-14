@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  createdAt    DateTime @default(now())
+}
+
+model SiteConfig {
+  id              String   @id @default("default")
+  whatsappNumber  String   @default("")
+  shopUrl         String   @default("#")
+  defaultCountry  String   @default("AR") // "AR" | "PE" | "CO"
+  disclaimerText  String
+  updatedAt       DateTime @updatedAt
+}
+
+model CountryPricing {
+  id               String   @id @default(cuid())
+  countryCode      String   @unique // "AR" | "PE" | "CO"
+  countryName      String   // "Argentina" | "Perú" | "Colombia"
+  currencyCode     String   // "ARS" | "PEN" | "COP" | "USD"
+  currencySymbol   String   // "$" | "S/" | "COP$" | "US$"
+  useLocalCurrency Boolean  @default(false)
+  defaultReformerPrice Float  @default(2800)
+  defaultClassPrice    Float  @default(15)
+  defaultReformers     Int    @default(6)
+  defaultDailyShifts   Int    @default(6)
+  defaultOccupancyPct  Float  @default(50)
+  defaultWorkDays      Int    @default(26)
+  defaultExpensesPct   Float  @default(50)
+  updatedAt            DateTime @updatedAt
+}
+
+model CatalogItem {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  category    String   // "REFORMER" | "EQUIPMENT" | "PLAN"
+  description String
+  specsJson   String   @default("[]")
+  priceRef    Float?
+  imageUrl    String?
+  isFeatured  Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model VideoItem {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  category    String   // "FREE_CLASS" | "EQUIPMENT_GUIDE" | "BRAND"
+  youtubeId   String
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
